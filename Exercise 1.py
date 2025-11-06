@@ -6,6 +6,18 @@ def displayMenu():
     print("2. Moderate")
     print("3. Advanced")
 
+def getLevel():
+    while True:
+        choice = input("Choose difficulty (1/2/3 or easy/moderate/advanced): ").strip().lower()
+        if choice in ["1", "easy"]:
+            return 1
+        elif choice in ["2", "moderate"]:
+            return 2
+        elif choice in ["3", "advanced"]:
+            return 3
+        else:
+            print("Invalid choice, try again!\n")
+
 def randomInt(level):
     if level == 1:
         return random.randint(0, 9)
@@ -19,14 +31,14 @@ def decideOperation():
 
 def displayProblem(num1, num2, op):
     print(f"{num1} {op} {num2} = ")
-    return int(input())
+    while True:
+        try:
+            return int(input())
+        except ValueError:
+            print("Please enter a number!")
 
 def isCorrect(answer, num1, num2, op):
-    if op == '+':
-        correct = num1 + num2
-    else:
-        correct = num1 - num2
-    return answer == correct
+    return answer == (num1 + num2 if op == '+' else num1 - num2)
 
 def displayResults(score):
     print(f"Your score: {score}/100")
@@ -46,7 +58,7 @@ def displayResults(score):
 def main():
     while True:
         displayMenu()
-        level = int(input())
+        level = getLevel()
         score = 0
         for _ in range(10):
             num1 = randomInt(level)
